@@ -56,9 +56,8 @@ class QLearningAgent:
 
         current_q_value = self.q_table[row, col, action]
 
-        episode_finished = terminated or truncated
-
-        if episode_finished:
+        # Only true goal/death states have 0 future value; timeouts still bootstrap!
+        if terminated:
             best_next_q_value = 0.0
         else:
             best_next_q_value = np.max(self.q_table[next_row, next_col])

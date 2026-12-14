@@ -1,0 +1,20 @@
+{
+  "week01": {
+    "title": "NumPy Neural Net (XOR)",
+    "status": "Completed",
+    "key_metric": "Final Loss: 0.001654",
+    "artifact": "artifacts/week01/xor_loss.png"
+  },
+  "week02": {
+    "title": "5x5 GridWorld (Random Baseline)",
+    "status": "Completed",
+    "key_metric": "Success Rate: 19.0% | Avg Steps: 46.8",
+    "artifact": "artifacts/week02/random_baseline_results.png"
+  },
+  "week03": {
+    "title": "Tabular Q-Learning",
+    "status": "Completed",
+    "key_metric": "Success: 100.0% | Avg Steps: 8.00",
+    "artifact": "artifacts/week03/q_learning_rewards.png"
+  }
+}

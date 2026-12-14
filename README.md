@@ -52,3 +52,11 @@ A neural network learns by calculating prediction error, sending that
 error backward through the layers, and updating weights to reduce loss.
 This is the same core idea that I will later use in a Deep Q-Network
 for the Mario agent.
+## 📊 Live Training Leaderboard
+<!-- METRICS_START -->
+| Week | Module | Status | Latest Result | Plot / Artifact |
+|---|---|---|---|---|
+| **WEEK01** | NumPy Neural Net (XOR) | Completed | `Final Loss: 0.001654` | [View Plot](artifacts/week01/xor_loss.png) |
+| **WEEK02** | 5x5 GridWorld (Random Baseline) | Completed | `Success Rate: 19.0% | Avg Steps: 46.8` | [View Plot](artifacts/week02/random_baseline_results.png) |
+| **WEEK03** | Tabular Q-Learning | Completed | `Success: 100.0% | Avg Steps: 8.00` | [View Plot](artifacts/week03/q_learning_rewards.png) |
+<!-- METRICS_END -->

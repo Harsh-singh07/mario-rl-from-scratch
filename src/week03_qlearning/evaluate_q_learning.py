@@ -1,54 +1,60 @@
+from src.utils.readme_updater import log_metrics
 from src.week02_gridworld.environment import GridWorld
 from src.week03_qlearning.train_q_learning import train_q_learning
 
 
-def evaluate_agent(agent, num_episodes=100):
+def evaluate_q_learning(agent, num_episodes=100):
     env = GridWorld(max_steps=50)
 
-    episode_rewards = []
-    episode_steps = []
+    total_rewards = []
+    steps_per_episode = []
     successes = 0
 
-    for episode in range(1, num_episodes + 1):
+    for _ in range(num_episodes):
         state, info = env.reset()
-        total_reward = 0.0
+        episode_reward = 0.0
+        steps = 0
 
         while True:
-            # Evaluation uses learned knowledge only.
+            # Pure greedy action during evaluation (no random exploration)
             action = agent.best_action(state)
+            next_state, reward, terminated, truncated, info = env.step(action)
 
-            state, reward, terminated, truncated, info = env.step(
-                action
-            )
-
-            total_reward += reward
+            state = next_state
+            episode_reward += reward
+            steps += 1
 
             if terminated or truncated:
                 break
 
-        episode_rewards.append(total_reward)
-        episode_steps.append(info["steps"])
+        total_rewards.append(episode_reward)
+        steps_per_episode.append(steps)
 
         if terminated:
             successes += 1
 
     success_rate = (successes / num_episodes) * 100
-    average_reward = sum(episode_rewards) / num_episodes
-    average_steps = sum(episode_steps) / num_episodes
+    average_reward = sum(total_rewards) / num_episodes
+    average_steps = sum(steps_per_episode) / num_episodes
 
-    print("\n--- Q-Learning Evaluation ---")
-    print(f"Episodes:           {num_episodes}")
-    print(f"Successful episodes: {successes}")
-    print(f"Success rate:        {success_rate:.2f}%")
-    print(f"Average reward:      {average_reward:.3f}")
-    print(f"Average steps:       {average_steps:.2f}")
+    print("\n--- Greedy Policy Evaluation ---")
+    print(f"Evaluation episodes: {num_episodes}")
+    print(f"Success rate: {success_rate:.2f}%")
+    print(f"Average reward: {average_reward:.3f}")
+    print(f"Average steps: {average_steps:.2f}")
 
-    return episode_rewards, episode_steps, successes
+    # Log metrics inside the function where success_rate & average_steps exist!
+    log_metrics(
+        week_key="week03",
+        title="Tabular Q-Learning",
+        status="Completed",
+        key_metric=f"Success: {success_rate:.1f}% | Avg Steps: {average_steps:.2f}",
+        artifact_path="artifacts/week03/q_learning_rewards.png",
+    )
+
+    return success_rate, average_reward, average_steps
 
 
 if __name__ == "__main__":
-    agent, training_rewards = train_q_learning(
-        num_episodes=2_000
-    )
-
-    evaluate_agent(agent)
+    trained_agent, _ = train_q_learning(num_episodes=2_000)
+    evaluate_q_learning(trained_agent, num_episodes=100)
