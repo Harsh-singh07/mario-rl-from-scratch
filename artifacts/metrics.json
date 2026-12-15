@@ -16,5 +16,11 @@
     "status": "Completed",
     "key_metric": "Success: 100.0% | Avg Steps: 8.00",
     "artifact": "artifacts/week03/q_learning_rewards.png"
+  },
+  "week04": {
+    "title": "Pure-NumPy DQN (Replay + Target Net)",
+    "status": "Completed",
+    "key_metric": "Success: 100.0% | Avg Steps: 8.00",
+    "artifact": "artifacts/week04/dqn_rewards.png"
   }
 }

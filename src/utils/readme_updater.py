@@ -41,17 +41,27 @@ def _refresh_readme(all_metrics):
 
     lines = [
         START_TAG,
-        "| Week | Module | Status | Latest Result | Plot / Artifact |",
+        "| Week | Module | Status | Latest Result | Training Plot |",
         "|---|---|---|---|---|",
     ]
 
     for week_key, info in all_metrics.items():
-        artifact_link = (
-            f"[View Plot]({info['artifact']})" if info["artifact"] else "—"
-        )
+        # Replace '|' with '•' so pipes inside metrics don't break Markdown table columns!
+        safe_metric = info["key_metric"].replace(" | ", " • ")
+
+        if info["artifact"]:
+            # Render inline clickable PNG preview right inside the README table
+            artifact_cell = (
+                f'<a href="{info["artifact"]}">'
+                f'<img src="{info["artifact"]}" alt="{week_key} plot" width="260">'
+                f"</a>"
+            )
+        else:
+            artifact_cell = "—"
+
         lines.append(
             f"| **{week_key.upper()}** | {info['title']} | {info['status']} "
-            f"| `{info['key_metric']}` | {artifact_link} |"
+            f"| `{safe_metric}` | {artifact_cell} |"
         )
 
     lines.append(END_TAG)
@@ -61,10 +71,8 @@ def _refresh_readme(all_metrics):
     pattern = rf"{re.escape(START_TAG)}.*?{re.escape(END_TAG)}"
 
     if re.search(pattern, content, flags=re.DOTALL):
-        # Replace only the content inside the invisible HTML markers
         updated = re.sub(pattern, lambda _: new_block, content, flags=re.DOTALL)
     else:
-        # Fallback: append markers at the end if they aren't in README.md yet
         updated = content.rstrip() + f"\n\n## Live Experiment Results\n\n{new_block}\n"
 
     README_PATH.write_text(updated, encoding="utf-8")
