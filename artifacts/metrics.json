@@ -22,5 +22,11 @@
     "status": "Completed",
     "key_metric": "Success: 100.0% | Avg Steps: 8.00",
     "artifact": "artifacts/week04/dqn_rewards.png"
+  },
+  "week05": {
+    "title": "Double DQN + Adam + Huber (10x10 Lava Maze)",
+    "status": "Completed",
+    "key_metric": "Success: 0.0% \u2022 Avg Steps: 100.00",
+    "artifact": "artifacts/week05/ddqn_vs_dqn_lava.png"
   }
 }

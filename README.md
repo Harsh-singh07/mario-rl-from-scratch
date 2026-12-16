@@ -11,4 +11,5 @@ Building a Reinforcement Learning agent for Super Mario Bros from first principl
 | **WEEK02** | 5x5 GridWorld (Random Baseline) | Completed | `Success Rate: 19.0% • Avg Steps: 46.8` | <a href="artifacts/week02/random_baseline_results.png"><img src="artifacts/week02/random_baseline_results.png" alt="week02 plot" width="260"></a> |
 | **WEEK03** | Tabular Q-Learning | Completed | `Success: 100.0% • Avg Steps: 8.00` | <a href="artifacts/week03/q_learning_rewards.png"><img src="artifacts/week03/q_learning_rewards.png" alt="week03 plot" width="260"></a> |
 | **WEEK04** | Pure-NumPy DQN (Replay + Target Net) | Completed | `Success: 100.0% • Avg Steps: 8.00` | <a href="artifacts/week04/dqn_rewards.png"><img src="artifacts/week04/dqn_rewards.png" alt="week04 plot" width="260"></a> |
+| **WEEK05** | Double DQN + Adam + Huber (10x10 Lava Maze) | Completed | `Success: 0.0% • Avg Steps: 100.00` | <a href="artifacts/week05/ddqn_vs_dqn_lava.png"><img src="artifacts/week05/ddqn_vs_dqn_lava.png" alt="week05 plot" width="260"></a> |
 <!-- METRICS_END -->
