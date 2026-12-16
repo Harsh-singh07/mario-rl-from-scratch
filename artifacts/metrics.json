@@ -34,5 +34,17 @@
     "status": "Completed",
     "key_metric": "Speed: 513 NES FPS \u2022 Max Random X: 1433",
     "artifact": "artifacts/week06/mario_state_preview.png"
+  },
+  "week07": {
+    "title": "Mario World 1-1 Pure-NumPy DDQN",
+    "status": "Completed",
+    "key_metric": "Best X: 2466 px (78.0% of 1-1) \u2022 Eval X: 704 px",
+    "artifact": "artifacts/week07/mario_ddqn_training.png"
+  },
+  "week08": {
+    "title": "Generalist Dueling DDQN + AdamW (Zero-Randomness)",
+    "status": "Completed",
+    "key_metric": "Solo 1-1 Avg X: 763 px (Peak 1424) \u2022 1-2 X: 483 px",
+    "artifact": "artifacts/week08/generalist_mario_training.png"
   }
 }
