@@ -28,5 +28,11 @@
     "status": "Completed",
     "key_metric": "Success: 0.0% \u2022 Avg Steps: 100.00",
     "artifact": "artifacts/week05/ddqn_vs_dqn_lava.png"
+  },
+  "week06": {
+    "title": "Mario NES Env + 13x16 State Extractor",
+    "status": "Completed",
+    "key_metric": "Speed: 513 NES FPS \u2022 Max Random X: 1433",
+    "artifact": "artifacts/week06/mario_state_preview.png"
   }
 }

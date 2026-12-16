@@ -12,4 +12,5 @@ Building a Reinforcement Learning agent for Super Mario Bros from first principl
 | **WEEK03** | Tabular Q-Learning | Completed | `Success: 100.0% • Avg Steps: 8.00` | <a href="artifacts/week03/q_learning_rewards.png"><img src="artifacts/week03/q_learning_rewards.png" alt="week03 plot" width="260"></a> |
 | **WEEK04** | Pure-NumPy DQN (Replay + Target Net) | Completed | `Success: 100.0% • Avg Steps: 8.00` | <a href="artifacts/week04/dqn_rewards.png"><img src="artifacts/week04/dqn_rewards.png" alt="week04 plot" width="260"></a> |
 | **WEEK05** | Double DQN + Adam + Huber (10x10 Lava Maze) | Completed | `Success: 0.0% • Avg Steps: 100.00` | <a href="artifacts/week05/ddqn_vs_dqn_lava.png"><img src="artifacts/week05/ddqn_vs_dqn_lava.png" alt="week05 plot" width="260"></a> |
+| **WEEK06** | Mario NES Env + 13x16 State Extractor | Completed | `Speed: 513 NES FPS • Max Random X: 1433` | <a href="artifacts/week06/mario_state_preview.png"><img src="artifacts/week06/mario_state_preview.png" alt="week06 plot" width="260"></a> |
 <!-- METRICS_END -->
